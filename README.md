@@ -137,3 +137,101 @@ The synthetic data assumptions and optimization approach were informed by compan
 - International Air Transport Association and Oliver Wyman. (2025, October). [Reviving the Commercial Aircraft Supply Chain](https://www.iata.org/contentassets/85b59d951fc04c1c83fa2aab47824300/reviving-the-commercial-aircraft-supply-chain.pdf) [Industry report].
 
 - Şahin, M., Eldemir, F., and Turkyilmaz, A. (2021). [Inventory cost minimization of spare parts in aviation industry](https://doi.org/10.1016/j.trpro.2021.11.094). *Transportation Research Procedia, 59*, 29–37.
+
+## Phase 2: Constraint-Aware Decision Agent
+
+Phase 2 turns the optimization engine into a decision support system. Instead of only showing the Pareto frontier, the system filters the efficient policies using business requirements and recommends one policy based on the current situation.
+
+### Instructor Feedback Integration
+
+My Phase 1 instructor feedback recommended using budget, storage, criticality, and supplier constraints. I used all four in Phase 2. I also improved the project by adding input validation, edge-case tests, scenario testing, plain-language explanations, and executive-style visualizations.
+
+### Business Constraints
+
+The agent applies four project constraints:
+
+| Constraint | Project Rule | Purpose |
+|---|---|---|
+| Annual budget | Cost must be $200,000 or less | Controls inventory spending |
+| Storage capacity | Storage must be 120 cubic feet or less | Prevents the policy from exceeding available space |
+| Critical-part availability | Fill rate must be at least 95% | Protects the availability of important aerospace parts |
+| Supplier coverage | Reorder quantity must cover expected lead-time demand | Reduces the risk of running out during supplier delays |
+
+These limits are research-supported project assumptions. They are not official Honeywell operating limits.
+
+The constraints reduced the Pareto frontier from **17 efficient policies to 7 feasible policies**.
+
+![Constraint Filtering](images/constraint_filtering.png)
+
+### Decision Agent
+
+The `DecisionAgent` class follows three stages:
+
+1. Identify Pareto-efficient inventory policies.
+2. Remove policies that violate the business constraints.
+3. Select one feasible policy based on the business scenario.
+
+The agent supports five decision rules:
+
+- **Cost priority:** Selects the lowest-cost feasible policy.
+- **Availability priority:** Selects the feasible policy with the highest fill rate.
+- **Balanced:** Gives equal importance to cost and availability.
+- **Equity:** Selects the policy with the smallest difference between its cost and availability scores.
+- **Custom weighted:** Allows the user to choose the importance of each objective.
+
+The agent also validates its inputs and handles empty results, unknown priorities, and invalid weights.
+
+![Decision Agent Architecture](images/agent_architecture.png)
+
+### Scenario Testing
+
+The agent was tested under four business situations:
+
+| Scenario | Priority | Recommended Policy | Annual Cost | Fill Rate |
+|---|---|---:|---:|---:|
+| Normal Operations | Balanced | P072 | $179,566.95 | 96.61% |
+| Working-Capital Pressure | Cost | P052 | $165,005.96 | 95.25% |
+| Supply Disruption and Demand Surge | Availability | P074 | $197,546.41 | 97.14% |
+| Cross-Functional Balance | Equity | P063 | $177,703.48 | 96.49% |
+
+The different recommendations show that the agent changes its decision when business priorities change.
+
+![Scenario Recommendations](images/scenario_recommendations.png)
+
+### Final Recommendation
+
+For the current balanced business scenario, the agent recommends **Policy P072**:
+
+- Safety stock: **40 units**
+- Reorder quantity: **20 units**
+- Expected annual inventory cost: **$179,566.95**
+- Immediate fill rate: **96.61%**
+- Storage use: **90 cubic feet**
+
+P072 meets all four business constraints. It provides stronger availability than the lowest-cost policy while remaining below the budget and storage limits.
+
+![Final Recommendation](images/final_recommendation_summary.png)
+
+The complete plain-language recommendation is available in [`FINAL_RECOMMENDATION.txt`](FINAL_RECOMMENDATION.txt).
+
+### Explainability and Review
+
+Every recommendation includes:
+
+- The recommended inventory action
+- Expected cost and fill rate
+- The decision rule used
+- Constraint results
+- Alternatives considered
+- Tradeoffs and risks
+- Suggested next steps
+
+The agent supports a decision, but it does not replace management review. The data is synthetic, and the recommendation should be tested with real Honeywell records before implementation.
+
+## Project Files
+
+- `optimization_engine.ipynb` — Complete Phase 1 and Phase 2 analysis
+- `FINAL_RECOMMENDATION.txt` — Final plain-language recommendation
+- `requirements.txt` — Required Python packages
+- `data/` — Synthetic dataset, source documentation, and analysis results
+- `images/` — Exploration, Pareto, constraint, scenario, architecture, and recommendation visuals
