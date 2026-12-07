@@ -1,0 +1,5 @@
+Scenario,Priority Used,Recommended Policy,Safety Stock,Reorder Quantity,Annual Cost,Fill Rate,Storage Used,Cost Score,Availability Score
+Normal Operations,Balanced,P072,40,20,179566.95,96.61,90.0,55.25264709000639,71.9576719576719
+Working-Capital Pressure,Cost,P052,30,20,165005.96,95.25,72.0,99.99999999999999,0.0
+Supply Disruption and Demand Surge,Availability,P074,40,40,197546.41,97.14,108.0,0.0,100.0
+Cross-Functional Balance,Equity,P063,35,30,177703.48,96.49,90.0,60.9792734888423,65.60846560846532
